@@ -8,3 +8,5 @@ phonenumbers>=8.13
 tldextract>=5.1
 python-dotenv>=1.0
 pytest>=8.0
+fastapi>=0.115
+uvicorn>=0.30

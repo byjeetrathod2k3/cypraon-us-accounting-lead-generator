@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cypraon LeadGen — US Accounting Lead Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              indigo: {
+                50: "#e6f2fa",
+                100: "#cfe5f4",
+                200: "#b6cce0",
+                500: "#145785",
+                600: "#145785",
+                700: "#0e3f62",
+                900: "#0f2c42",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#102B3F] focus:px-3 focus:py-2 focus:text-xs focus:font-semibold focus:text-white focus:shadow-lg"
+    >
+      Skip to main content
+    </a>
+
+    <div class="min-h-screen bg-[var(--bg)] text-slate-900 dark:bg-slate-950 dark:text-slate-100 flex overflow-x-clip">
+      <!-- Mobile Backdrop -->
+      <div
+        id="sidebar-backdrop"
+        class="fixed inset-0 z-30 bg-slate-900/40 backdrop-blur-[1px] lg:hidden hidden"
+        aria-hidden="true"
+      ></div>
+
+      <!-- Sidebar -->
+      <aside
+        id="sidebar"
+        aria-label="Primary navigation"
+        class="fixed inset-y-0 left-0 z-40 w-56 flex flex-col transform bg-white dark:bg-slate-900 border-r border-[#E2E8F0] dark:border-slate-800 transition-transform duration-200 ease-out lg:sticky lg:top-0 lg:h-screen lg:shrink-0 lg:translate-x-0 -translate-x-full"
+      >
+        <div class="flex h-14 shrink-0 items-center justify-between px-4 border-b border-[#E2E8F0] dark:border-slate-800">
+          <a
+            href="/"
+            data-link
+            class="flex items-center gap-2.5 font-semibold tracking-tight text-[14px] text-[#102B3F] dark:text-slate-100"
+            aria-label="Cypraon LeadGen Home"
+          >
+            <img
+              src="/static/brand-icon.jpg"
+              alt="Cypraon LeadGen"
+              class="h-7 w-7 rounded-md object-cover border border-slate-200 dark:border-slate-700"
+            />
+            <span>Cypraon LeadGen</span>
+          </a>
+          <button
+            id="sidebar-close"
+            type="button"
+            class="lg:hidden p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+            aria-label="Close navigation"
+          >
+            <i data-lucide="x" class="h-4 w-4"></i>
+          </button>
+        </div>
+
+        <nav class="p-2.5 space-y-3.5 flex-1 overflow-y-auto">
+          <div class="space-y-0.5">
+            <div class="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              Operations
+            </div>
+            <a href="/" data-link data-nav="/" class="nav-item flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors">
+              <i data-lucide="layout-dashboard" class="h-4 w-4 shrink-0"></i>
+              <span class="truncate">Dashboard</span>
+            </a>
+            <a href="/runs" data-link data-nav="/runs" class="nav-item flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors">
+              <i data-lucide="play-circle" class="h-4 w-4 shrink-0"></i>
+              <span class="truncate">Scraper Runs</span>
+            </a>
+            <a href="/leads" data-link data-nav="/leads" class="nav-item flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors">
+              <i data-lucide="building-2" class="h-4 w-4 shrink-0"></i>
+              <span class="truncate">Leads</span>
+            </a>
+          </div>
+
+          <div class="space-y-0.5">
+            <div class="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              Management
+            </div>
+            <a href="/exports" data-link data-nav="/exports" class="nav-item flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors">
+              <i data-lucide="file-spreadsheet" class="h-4 w-4 shrink-0"></i>
+              <span class="truncate">Exports</span>
+            </a>
+            <a href="/errors" data-link data-nav="/errors" class="nav-item flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors">
+              <i data-lucide="alert-triangle" class="h-4 w-4 shrink-0"></i>
+              <span class="truncate">Errors &amp; Retry</span>
+            </a>
+          </div>
+        </nav>
+
+        <div class="shrink-0 border-t border-[#E2E8F0] dark:border-slate-800 p-2.5 flex items-center justify-between gap-2">
+          <button
+            id="theme-toggle"
+            type="button"
+            class="flex-1 flex items-center gap-2 rounded-md px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-[#F1F5F9] dark:hover:bg-slate-800 transition-colors cursor-pointer"
+          >
+            <i id="theme-icon" data-lucide="moon" class="h-4 w-4 text-slate-400"></i>
+            <span id="theme-label">Dark Mode</span>
+          </button>
+          <button
+            id="reload-btn"
+            type="button"
+            class="p-1.5 rounded-md text-slate-500 hover:bg-[#F1F5F9] dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            aria-label="Refresh view"
+            title="Refresh view"
+          >
+            <i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Column -->
+      <div class="flex-1 flex flex-col min-w-0">
+        <header class="sticky top-0 z-30 h-14 shrink-0 bg-white dark:bg-slate-900 border-b border-[#E2E8F0] dark:border-slate-800 px-3 sm:px-6 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+            <button
+              id="sidebar-open"
+              type="button"
+              class="lg:hidden p-1.5 -ml-1 rounded-md text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 cursor-pointer"
+              aria-label="Open navigation"
+            >
+              <i data-lucide="menu" class="h-5 w-5"></i>
+            </button>
+            <nav aria-label="Breadcrumb" id="breadcrumbs" class="flex items-center gap-1.5 text-[13px] text-slate-500 dark:text-slate-400 min-w-0 overflow-hidden"></nav>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <form id="global-search-form" class="relative hidden sm:block w-56">
+              <i data-lucide="search" class="h-3.5 w-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input
+                id="global-search-input"
+                type="search"
+                placeholder="Search leads..."
+                class="vx-input pl-8 h-8 text-xs"
+                aria-label="Search leads"
+              />
+            </form>
+          </div>
+        </header>
+
+        <main id="main-content" class="flex-1 min-w-0 p-4 sm:p-5 lg:p-6">
+          <div id="view-root" class="mx-auto w-full max-w-[1440px]"></div>
+        </main>
+      </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
